@@ -20,7 +20,7 @@ foreach my $pl (map {chomp; "regen/$_"} <DATA>) {
   my @command =  ($^X, '-I.', $pl, @ARGV);
   print "$tap@command\n";
   system @command
-    and die "@command failed: $?" 
+    and die "@command failed: $?"
 }
 
 # embed.pl must be kept last, as other scripts may affect it.
@@ -39,3 +39,5 @@ warnings.pl
 locale.pl
 lock_definitions.pl
 embed.pl
+feature.pl
+gitattributes.pl
