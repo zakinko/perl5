@@ -427,6 +427,14 @@ could also drop the classes of all but one alternative.
 The optimizer now keeps the code points above Latin-1 for these classes,
 and keeps the classes of every alternative.
 
+=item *
+
+Quantified C<\R> could split a CRLF pair during backtracking and allow a
+match that should fail.  C<\R> must treat CRLF as a single newline.
+
+Repetition now restores whole iterations when backtracking, keeping each
+CRLF pair intact.  [GH #25085]
+
 
 =back
 
