@@ -1766,6 +1766,11 @@ sub is_pod_file {
 
                                   ^ \s* ( \S+?) \s* (?: [,-] | $ )/mx) {
                     my $name = $1;
+
+                    # perlpodstyle asks for no markup here, but some pods
+                    # write C<Foo> and the like.  Links name the plain text,
+                    # which is also what the parser sets as the name.
+                    1 while $name =~ s/ [A-Z] < ( [^<>]* ) > /$1/x;
                     $checker->name($name);
                     $id_to_checker{$name} = $checker
                         if $filename =~ m{^cpan/};
